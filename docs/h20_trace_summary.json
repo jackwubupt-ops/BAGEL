@@ -1,0 +1,302 @@
+{
+  "baseline": {
+    "file": "h20.json",
+    "gpu": "NVIDIA H20",
+    "world_size": 8,
+    "nccl_version": "2.21.5",
+    "span_ms": 17488.77,
+    "gpu_busy_ms": 17346.82,
+    "gpu_util_pct": 99.19,
+    "gpu_idle_ms": 141.95,
+    "big_gaps_gt_0_5ms": {
+      "count": 21,
+      "total_ms": 17.28
+    },
+    "compute_active_ms": 16255.87,
+    "comm_active_ms": 8971.24,
+    "comm_comp_overlap_ms": 7945.73,
+    "comm_hidden_pct": 88.57,
+    "comm_exposed_ms": 1025.5,
+    "kernel_groups_ms": {
+      "GEMM / Linear": {
+        "ms": 10747.86,
+        "count": 7056
+      },
+      "NCCL ReduceScatter": {
+        "ms": 5756.85,
+        "count": 174
+      },
+      "NCCL AllGather": {
+        "ms": 3069.03,
+        "count": 351
+      },
+      "FlashAttention / FMHA": {
+        "ms": 2700.59,
+        "count": 759
+      },
+      "Elementwise / Reduction": {
+        "ms": 1684.88,
+        "count": 41358
+      },
+      "Indexing / Gather / Scatter": {
+        "ms": 888.06,
+        "count": 9689
+      },
+      "Optimizer (AdamW/MultiTensor)": {
+        "ms": 244.96,
+        "count": 3168
+      },
+      "NCCL AllReduce": {
+        "ms": 145.35,
+        "count": 30
+      },
+      "Other Compute": {
+        "ms": 79.02,
+        "count": 3120
+      },
+      "Memcpy DtoD": {
+        "ms": 67.4,
+        "count": 1871
+      },
+      "Memset": {
+        "ms": 16.97,
+        "count": 10887
+      },
+      "Norm (LayerNorm/RMSNorm)": {
+        "ms": 12.08,
+        "count": 474
+      },
+      "Memcpy HtoD": {
+        "ms": 5.83,
+        "count": 84
+      },
+      "Memcpy DtoH": {
+        "ms": 0.11,
+        "count": 44
+      }
+    },
+    "cuda_runtime_sync": {
+      "cudaEventSynchronize": {
+        "count": 351,
+        "ms": 8152.56
+      },
+      "cudaLaunchKernel": {
+        "count": 58691,
+        "ms": 4019.06
+      },
+      "cudaStreamSynchronize": {
+        "count": 130,
+        "ms": 1195.46
+      },
+      "cudaMemsetAsync": {
+        "count": 10887,
+        "ms": 934.26
+      },
+      "cudaMemcpyAsync": {
+        "count": 1999,
+        "ms": 339.9
+      },
+      "cudaLaunchKernelExC": {
+        "count": 6647,
+        "ms": 225.33
+      },
+      "cudaDeviceSynchronize": {
+        "count": 4,
+        "ms": 59.5
+      }
+    },
+    "stream_sync_callers": {
+      "aten::nonzero": {
+        "count": 3,
+        "ms": 477.65
+      },
+      "aten::_local_scalar_dense": {
+        "count": 39,
+        "ms": 361.33
+      },
+      "aten::copy_": {
+        "count": 84,
+        "ms": 320.67
+      },
+      "aten::embedding_dense_backward": {
+        "count": 4,
+        "ms": 35.8
+      }
+    },
+    "memcpy_breakdown": {
+      "Memcpy DtoD (Device -> Device)": {
+        "count": 1871,
+        "ms": 67.4,
+        "mb": 48823.61
+      },
+      "Memcpy HtoD (Pinned -> Device)": {
+        "count": 54,
+        "ms": 5.78,
+        "mb": 249.72
+      },
+      "Memcpy DtoH (Device -> Pinned)": {
+        "count": 42,
+        "ms": 0.11,
+        "mb": 0.0
+      },
+      "Memcpy HtoD (Pageable -> Device)": {
+        "count": 30,
+        "ms": 0.05,
+        "mb": 0.0
+      },
+      "Memcpy DtoH (Device -> Pageable)": {
+        "count": 2,
+        "ms": 0.01,
+        "mb": 0.0
+      }
+    }
+  },
+  "optimized": {
+    "file": "h20_opt.json",
+    "gpu": "NVIDIA H20",
+    "world_size": 8,
+    "nccl_version": "2.21.5",
+    "span_ms": 17602.64,
+    "gpu_busy_ms": 17484.07,
+    "gpu_util_pct": 99.33,
+    "gpu_idle_ms": 118.57,
+    "big_gaps_gt_0_5ms": {
+      "count": 14,
+      "total_ms": 12.49
+    },
+    "compute_active_ms": 16126.21,
+    "comm_active_ms": 8861.89,
+    "comm_comp_overlap_ms": 7569.69,
+    "comm_hidden_pct": 85.42,
+    "comm_exposed_ms": 1292.2,
+    "kernel_groups_ms": {
+      "GEMM / Linear": {
+        "ms": 10653.14,
+        "count": 7056
+      },
+      "NCCL ReduceScatter": {
+        "ms": 5703.93,
+        "count": 174
+      },
+      "NCCL AllGather": {
+        "ms": 2981.64,
+        "count": 351
+      },
+      "FlashAttention / FMHA": {
+        "ms": 2677.61,
+        "count": 759
+      },
+      "Elementwise / Reduction": {
+        "ms": 1680.62,
+        "count": 41370
+      },
+      "Indexing / Gather / Scatter": {
+        "ms": 883.65,
+        "count": 9689
+      },
+      "Optimizer (AdamW/MultiTensor)": {
+        "ms": 244.9,
+        "count": 3168
+      },
+      "NCCL AllReduce": {
+        "ms": 176.32,
+        "count": 30
+      },
+      "Other Compute": {
+        "ms": 78.71,
+        "count": 3111
+      },
+      "Memcpy DtoD": {
+        "ms": 66.38,
+        "count": 1871
+      },
+      "Memset": {
+        "ms": 16.27,
+        "count": 10887
+      },
+      "Norm (LayerNorm/RMSNorm)": {
+        "ms": 12.04,
+        "count": 474
+      },
+      "Memcpy HtoD": {
+        "ms": 5.06,
+        "count": 81
+      },
+      "Memcpy DtoH": {
+        "ms": 0.1,
+        "count": 41
+      }
+    },
+    "cuda_runtime_sync": {
+      "cudaEventSynchronize": {
+        "count": 354,
+        "ms": 8596.18
+      },
+      "cudaLaunchKernel": {
+        "count": 58694,
+        "ms": 4226.72
+      },
+      "cudaMemsetAsync": {
+        "count": 10887,
+        "ms": 954.08
+      },
+      "cudaStreamSynchronize": {
+        "count": 46,
+        "ms": 397.22
+      },
+      "cudaMemcpyAsync": {
+        "count": 1993,
+        "ms": 347.62
+      },
+      "cudaDeviceSynchronize": {
+        "count": 4,
+        "ms": 252.57
+      },
+      "cudaLaunchKernelExC": {
+        "count": 6647,
+        "ms": 236.87
+      }
+    },
+    "stream_sync_callers": {
+      "aten::_local_scalar_dense": {
+        "count": 30,
+        "ms": 361.31
+      },
+      "aten::embedding_dense_backward": {
+        "count": 4,
+        "ms": 35.82
+      },
+      "aten::copy_": {
+        "count": 12,
+        "ms": 0.09
+      }
+    },
+    "memcpy_breakdown": {
+      "Memcpy DtoD (Device -> Device)": {
+        "count": 1871,
+        "ms": 66.38,
+        "mb": 48823.61
+      },
+      "Memcpy HtoD (Pinned -> Device)": {
+        "count": 69,
+        "ms": 5.04,
+        "mb": 249.72
+      },
+      "Memcpy DtoH (Device -> Pinned)": {
+        "count": 39,
+        "ms": 0.1,
+        "mb": 0.0
+      },
+      "Memcpy HtoD (Pageable -> Device)": {
+        "count": 12,
+        "ms": 0.02,
+        "mb": 0.0
+      },
+      "Memcpy DtoH (Device -> Pageable)": {
+        "count": 2,
+        "ms": 0.01,
+        "mb": 0.0
+      }
+    }
+  }
+}
